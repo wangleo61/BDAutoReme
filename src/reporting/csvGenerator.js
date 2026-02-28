@@ -1,9 +1,11 @@
 const fs = require('fs');
 const path = require('path');
+const VulnerabilityAnalyzer = require('./vulnerabilityAnalyzer');
 
 class CSVGenerator {
     constructor() {
         this.reportsDir = path.join(process.cwd(), 'reports');
+        this.vulnerabilityAnalyzer = new VulnerabilityAnalyzer();
         this.ensureReportsDirectory();
     }
 
@@ -209,6 +211,115 @@ class CSVGenerator {
             componentCounts: Object.keys(componentCounts).length,
             sourceCounts: Object.keys(sourceCounts).length
         };
+    }
+
+    async generateAnalysisCSV(vulnerabilities, options = {}) {
+        const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+        const filename = `vulnerability-analysis-${timestamp}.csv`;
+        const filepath = path.join(this.reportsDir, filename);
+
+        console.log('🔍 Generating vulnerability analysis CSV with Linux Kernel 5.15 impact assessment...');
+
+        // Analyze all vulnerabilities
+        const analyzedVulns = this.vulnerabilityAnalyzer.analyzeAllVulnerabilities(vulnerabilities);
+
+        // CSV Headers matching your specification
+        const headers = [
+            'CVE-ID',
+            'NVD Link',
+            'Description',
+            'CPE Raw List (Original)',
+            'Version Range Details',
+            'CVSS Score',
+            'Severity Level',
+            'Linux Kernel 5.15 Affected (YES/NO)',
+            'Affected Reason',
+            'NVD Status',
+            'Analysis Time'
+        ];
+
+        const csvRows = [];
+        csvRows.push(headers.join('\t')); // Use tabs for better readability in your format
+
+        // Process each analyzed vulnerability
+        analyzedVulns.forEach((analyzed, index) => {
+            const row = [
+                this.escapeCSVField(analyzed.cveId),
+                this.escapeCSVField(analyzed.nvdLink),
+                this.escapeCSVField(analyzed.description),
+                this.escapeCSVField(analyzed.cpeRawList),
+                this.escapeCSVField(analyzed.versionRangeDetails),
+                this.escapeCSVField(analyzed.cvssScore),
+                this.escapeCSVField(analyzed.severityLevel),
+                this.escapeCSVField(analyzed.linuxKernel515Affected),
+                this.escapeCSVField(analyzed.affectedReason),
+                this.escapeCSVField(analyzed.nvdStatus),
+                this.escapeCSVField(analyzed.analysisTime)
+            ];
+
+            csvRows.push(row.join('\t'));
+
+            // Progress indicator for large datasets
+            if ((index + 1) % 1000 === 0) {
+                console.log(`  → Generated ${index + 1}/${analyzedVulns.length} analysis records...`);
+            }
+        });
+
+        // Write CSV file
+        fs.writeFileSync(filepath, csvRows.join('\n'), 'utf8');
+
+        // Generate statistics
+        const stats = this.generateAnalysisStats(analyzedVulns);
+
+        console.log(`✅ Vulnerability analysis CSV generated: ${filename}`);
+        console.log(`📊 Analysis Statistics:`);
+        console.log(`  • Total vulnerabilities analyzed: ${analyzedVulns.length}`);
+        console.log(`  • Linux Kernel 5.15 affected: ${stats.affected515}`);
+        console.log(`  • Not affected: ${stats.notAffected515}`);
+        console.log(`  • NVD verified: ${stats.nvdVerified}`);
+        console.log(`  • Rejected CVEs: ${stats.rejected}`);
+        console.log(`  • Critical severity: ${stats.severityCount['严重'] || 0}`);
+        console.log(`  • High severity: ${stats.severityCount['高'] || 0}`);
+
+        return {
+            filename,
+            filepath,
+            totalVulnerabilities: analyzedVulns.length,
+            fileSize: fs.statSync(filepath).size,
+            statistics: stats
+        };
+    }
+
+    generateAnalysisStats(analyzedVulns) {
+        const stats = {
+            affected515: 0,
+            notAffected515: 0,
+            nvdVerified: 0,
+            rejected: 0,
+            severityCount: {}
+        };
+
+        analyzedVulns.forEach(vuln => {
+            // Count Linux Kernel 5.15 impact
+            if (vuln.linuxKernel515Affected === '是') {
+                stats.affected515++;
+            } else {
+                stats.notAffected515++;
+            }
+
+            // Count NVD status
+            if (vuln.nvdStatus.includes('已验证')) {
+                stats.nvdVerified++;
+            } else if (vuln.nvdStatus.includes('已拒绝')) {
+                stats.rejected++;
+            }
+
+            // Count severity
+            const severity = vuln.severityLevel;
+            stats.severityCount[severity] = (stats.severityCount[severity] || 0) + 1;
+        });
+
+        return stats;
     }
 }
 

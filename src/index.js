@@ -59,6 +59,7 @@ program
   .option('-p, --project <project>', 'Black Duck project name')
   .option('-v, --version <version>', 'Black Duck project version')
   .option('--summary', 'Generate summary CSV only')
+  .option('--analysis', 'Generate vulnerability analysis CSV with Linux Kernel 5.15 impact assessment')
   .action(async (options) => {
     if (!options.project) {
       console.error(chalk.red('❌ Error: Project name is required'));
@@ -81,6 +82,14 @@ program
         const summaryResult = await csvGenerator.generateSummaryCSV(vulnerabilities);
         console.log(chalk.green('✅ Summary CSV export completed!'));
         console.log(chalk.blue(`📄 File: ${summaryResult.filename}`));
+      } else if (options.analysis) {
+        console.log(chalk.yellow('🔍 Generating vulnerability analysis CSV with Linux Kernel 5.15 impact assessment...'));
+        const analysisResult = await csvGenerator.generateAnalysisCSV(vulnerabilities);
+        console.log(chalk.green('✅ Vulnerability analysis CSV export completed!'));
+        console.log(chalk.blue('📄 Generated files:'));
+        console.log(chalk.blue(`  • Analysis Report: ${analysisResult.filename}`));
+        console.log(chalk.blue(`  • Linux Kernel 5.15 affected: ${analysisResult.statistics.affected515}`));
+        console.log(chalk.blue(`  • Total vulnerabilities: ${vulnerabilities.length}`));
       } else {
         console.log(chalk.yellow('📊 Generating detailed CSV report with all CVE information...'));
         const csvResult = await csvGenerator.generateCSV(vulnerabilities);
