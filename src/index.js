@@ -7,6 +7,7 @@ require('dotenv').config();
 const BlackDuckClient = require('./blackduck/client');
 const RemediationEngine = require('./remediation/engine');
 const ReportGenerator = require('./reporting/generator');
+const { testBlackDuckConnection } = require('./test-connection');
 
 program
   .name('bd-sca-remediation')
@@ -23,10 +24,7 @@ program
     try {
       console.log(chalk.blue('🔍 Starting Black Duck SCA Auto Remediation...'));
 
-      const client = new BlackDuckClient({
-        url: process.env.BLACKDUCK_URL,
-        token: process.env.BLACKDUCK_TOKEN
-      });
+      const client = new BlackDuckClient();
 
       console.log(chalk.yellow('📡 Fetching vulnerability data...'));
       const vulnerabilities = await client.getVulnerabilities(options.project, options.version);
@@ -51,6 +49,13 @@ program
       console.error(chalk.red('❌ Error:'), error.message);
       process.exit(1);
     }
+  });
+
+program
+  .command('test')
+  .description('Test connection to Black Duck server')
+  .action(async () => {
+    await testBlackDuckConnection();
   });
 
 program

@@ -34,10 +34,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/[your-username]/bd-sca-auto-remediation.git"
+    "url": "git+https://github.com/wangleo61/BDAutoReme.git"
   },
   "bugs": {
-    "url": "https://github.com/[your-username]/bd-sca-auto-remediation/issues"
+    "url": "https://github.com/wangleo61/BDAutoReme/issues"
   },
-  "homepage": "https://github.com/[your-username]/bd-sca-auto-remediation#readme"
+  "homepage": "https://github.com/wangleo61/BDAutoReme#readme"
 }
