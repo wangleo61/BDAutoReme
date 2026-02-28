@@ -117,6 +117,112 @@ program
   });
 
 program
+  .command('nvd-process')
+  .description('Process CVEs with NVD integration and update BD SCA status')
+  .option('-p, --project <project>', 'Black Duck project name')
+  .option('-v, --version <version>', 'Black Duck project version')
+  .option('-l, --limit <limit>', 'Limit number of CVEs to process', '10')
+  .option('--severity <severities>', 'Filter by severity (comma-separated: CRITICAL,HIGH,MEDIUM,LOW)')
+  .option('--cvss-min <score>', 'Minimum CVSS score filter')
+  .option('--cvss-max <score>', 'Maximum CVSS score filter')
+  .option('--cve-pattern <pattern>', 'CVE ID pattern filter (regex)')
+  .option('--source <sources>', 'Filter by source (comma-separated: NVD,BDSA)')
+  .option('--component-pattern <pattern>', 'Component name pattern filter (regex)')
+  .option('--version-pattern <pattern>', 'Component version pattern filter (regex)')
+  .option('--remediation-status <statuses>', 'Filter by remediation status (comma-separated: IGNORED,NEW,etc)')
+  .option('--cve-only', 'Filter only CVE vulnerabilities (exclude BDSA, etc)')
+  .action(async (options) => {
+    if (!options.project) {
+      console.error(chalk.red('❌ Error: Project name is required'));
+      console.log(chalk.yellow('Usage: npm run start -- nvd-process -p "ProjectName" -v "VersionName" -l 10'));
+      console.log(chalk.yellow('Filter examples:'));
+      console.log(chalk.yellow('  --severity CRITICAL,HIGH'));
+      console.log(chalk.yellow('  --cvss-min 7.0 --cvss-max 10.0'));
+      console.log(chalk.yellow('  --cve-pattern "CVE-202[1-2].*"'));
+      console.log(chalk.yellow('  --source NVD --cve-only'));
+      process.exit(1);
+    }
+
+    try {
+      console.log(chalk.blue('🚀 Starting NVD Integration Process...'));
+      console.log(chalk.blue(`📋 Project: ${options.project}`));
+      console.log(chalk.blue(`📦 Version: ${options.version || 'latest'}`));
+      console.log(chalk.blue(`🔢 CVE Limit: ${options.limit}`));
+
+      // Build filter criteria from options
+      const filterCriteria = {};
+
+      if (options.severity) {
+        filterCriteria.severity = options.severity.split(',').map(s => s.trim());
+        console.log(chalk.blue(`🔍 Severity filter: [${filterCriteria.severity.join(', ')}]`));
+      }
+
+      if (options.cvssMin) {
+        filterCriteria.cvssMin = parseFloat(options.cvssMin);
+        console.log(chalk.blue(`🔍 CVSS minimum: ${filterCriteria.cvssMin}`));
+      }
+
+      if (options.cvssMax) {
+        filterCriteria.cvssMax = parseFloat(options.cvssMax);
+        console.log(chalk.blue(`🔍 CVSS maximum: ${filterCriteria.cvssMax}`));
+      }
+
+      if (options.cvePattern) {
+        filterCriteria.cvePattern = options.cvePattern;
+        console.log(chalk.blue(`🔍 CVE pattern: ${filterCriteria.cvePattern}`));
+      }
+
+      if (options.source) {
+        filterCriteria.source = options.source.split(',').map(s => s.trim());
+        console.log(chalk.blue(`🔍 Source filter: [${filterCriteria.source.join(', ')}]`));
+      }
+
+      if (options.componentPattern) {
+        filterCriteria.projectPattern = options.componentPattern;
+        console.log(chalk.blue(`🔍 Component pattern: ${filterCriteria.projectPattern}`));
+      }
+
+      if (options.versionPattern) {
+        filterCriteria.versionPattern = options.versionPattern;
+        console.log(chalk.blue(`🔍 Version pattern: ${filterCriteria.versionPattern}`));
+      }
+
+      if (options.remediationStatus) {
+        filterCriteria.remediationStatus = options.remediationStatus.split(',').map(s => s.trim());
+        console.log(chalk.blue(`🔍 Remediation status: [${filterCriteria.remediationStatus.join(', ')}]`));
+      }
+
+      if (options.cveOnly) {
+        filterCriteria.cveOnly = true;
+        console.log(chalk.blue(`🔍 CVE-only filter: enabled`));
+      }
+
+      const NVDIntegration = require('./nvd/nvdIntegration');
+      const integration = new NVDIntegration();
+
+      const result = await integration.processVulnerabilitiesWithNVD(
+        options.project,
+        options.version,
+        parseInt(options.limit),
+        { filterCriteria }
+      );
+
+      // Generate CSV report
+      console.log(chalk.yellow('📊 Generating integration CSV report...'));
+      const csvResult = await integration.generateIntegrationCSV(result.report);
+
+      console.log(chalk.green('🎉 NVD Integration Process Completed Successfully!'));
+      console.log(chalk.blue('📄 Generated files:'));
+      console.log(chalk.blue(`  • JSON Report: ${result.filename}`));
+      console.log(chalk.blue(`  • CSV Report: ${csvResult.filename}`));
+
+    } catch (error) {
+      console.error(chalk.red('❌ Error in NVD integration:'), error.message);
+      process.exit(1);
+    }
+  });
+
+program
   .command('config')
   .description('Configure Black Duck connection and remediation settings')
   .action(() => {
