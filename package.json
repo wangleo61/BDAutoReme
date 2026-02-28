@@ -1,0 +1,43 @@
+{
+  "name": "bd-sca-auto-remediation",
+  "version": "1.0.0",
+  "description": "Black Duck Software Composition Analysis Auto Remediation Tool",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix"
+  },
+  "keywords": [
+    "black-duck",
+    "sca",
+    "security",
+    "vulnerability",
+    "remediation",
+    "automation"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.0",
+    "commander": "^11.1.0",
+    "chalk": "^4.1.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0",
+    "jest": "^29.7.0",
+    "eslint": "^8.50.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/[your-username]/bd-sca-auto-remediation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/[your-username]/bd-sca-auto-remediation/issues"
+  },
+  "homepage": "https://github.com/[your-username]/bd-sca-auto-remediation#readme"
+}
