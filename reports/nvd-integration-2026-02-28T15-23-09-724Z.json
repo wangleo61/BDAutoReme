@@ -1,0 +1,1837 @@
+{
+  "projectName": "EleutherAI/pile",
+  "versionName": "pythia-70m",
+  "vulnerabilities": [
+    {
+      "vulnerabilityId": "CVE-2021-3773",
+      "severity": "CRITICAL",
+      "description": "A flaw in netfilter could allow a network-connected attacker to infer openvpn connection endpoint information for further use in traditional network attacks.",
+      "remediationStatus": [
+        "AFFECTED"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2021-3773",
+        "source": "NVD",
+        "description": "A flaw in netfilter could allow a network-connected attacker to infer openvpn connection endpoint information for further use in traditional network attacks.",
+        "publishedDate": "2022-02-16T19:15:08.763Z",
+        "lastModified": "2025-03-28T15:15:41.413Z",
+        "cweIds": [
+          "CWE-200"
+        ],
+        "overallScore": 9.8,
+        "baseScore": 9.8,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 3.9,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "CRITICAL",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "AFFECTED"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2021-3773"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2021-3773/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2021-2792"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2022-1055",
+      "severity": "HIGH",
+      "description": "A use-after-free exists in the Linux Kernel in tc_new_tfilter that could allow a local attacker to gain privilege escalation. The exploit requires unprivileged user namespaces. We recommend upgrading past commit 04c2a47ffb13c29778e2a14e414ad4cb5a5db4b5",
+      "remediationStatus": [
+        "NEW"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2022-1055",
+        "source": "NVD",
+        "description": "A use-after-free exists in the Linux Kernel in tc_new_tfilter that could allow a local attacker to gain privilege escalation. The exploit requires unprivileged user namespaces. We recommend upgrading past commit 04c2a47ffb13c29778e2a14e414ad4cb5a5db4b5",
+        "publishedDate": "2022-03-29T15:15:08.207Z",
+        "lastModified": "2024-11-21T06:39:56.643Z",
+        "cweIds": [
+          "CWE-416"
+        ],
+        "overallScore": 8.5,
+        "baseScore": 8.5,
+        "vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS4",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "NEW"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2022-1055"
+            },
+            {
+              "rel": "related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2022-0835"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2022-1055/related/BDSA-2022-0835/components?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2021-46973",
+      "severity": "HIGH",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowing the queueing of the skb for transmission, leading to the\ncallback decrementing the refcount of the associated sk and freeing the\nskb.\n\nAs such the dereference of skb and the increment of the sk refcount must\nhappen before the skb is queued, to avoid the skb to be used after free\nand potentially the sk to drop its last refcount..",
+      "remediationStatus": [
+        "NEW"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2021-46973",
+        "source": "NVD",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowing the queueing of the skb for transmission, leading to the\ncallback decrementing the refcount of the associated sk and freeing the\nskb.\n\nAs such the dereference of skb and the increment of the sk refcount must\nhappen before the skb is queued, to avoid the skb to be used after free\nand potentially the sk to drop its last refcount..",
+        "publishedDate": "2024-02-27T19:04:07.457Z",
+        "lastModified": "2025-03-14T18:44:20.230Z",
+        "cweIds": [
+          "CWE-416"
+        ],
+        "overallScore": 8.4,
+        "baseScore": 8.4,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 2.5,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "NEW"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2021-46973"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2021-46973/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2021-5158"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2022-36123",
+      "severity": "HIGH",
+      "description": "The Linux kernel before 5.18.13 lacks a certain clear operation for the block starting symbol (.bss). This allows Xen PV guest OS users to cause a denial of service or gain privileges.",
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2022-36123",
+        "source": "NVD",
+        "description": "The Linux kernel before 5.18.13 lacks a certain clear operation for the block starting symbol (.bss). This allows Xen PV guest OS users to cause a denial of service or gain privileges.",
+        "publishedDate": "2022-07-29T14:15:08.303Z",
+        "lastModified": "2024-11-21T07:12:26.720Z",
+        "cweIds": [],
+        "overallScore": 7.8,
+        "baseScore": 7.8,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 1.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2022-36123"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2022-36123/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2022-2120"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2023-4015",
+      "severity": "HIGH",
+      "description": "A use-after-free vulnerability in the Linux kernel's netfilter: nf_tables component can be exploited to achieve local privilege escalation.\n\nOn an error when building a nftables rule, deactivating immediate expressions in nft_immediate_deactivate() can lead unbinding the chain and objects be deactivated but later used.\n\nWe recommend upgrading past commit 0a771f7b266b02d262900c75f1e175c7fe76fec2.",
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2023-4015",
+        "source": "NVD",
+        "description": "A use-after-free vulnerability in the Linux kernel's netfilter: nf_tables component can be exploited to achieve local privilege escalation.\n\nOn an error when building a nftables rule, deactivating immediate expressions in nft_immediate_deactivate() can lead unbinding the chain and objects be deactivated but later used.\n\nWe recommend upgrading past commit 0a771f7b266b02d262900c75f1e175c7fe76fec2.",
+        "publishedDate": "2023-09-06T14:15:11.093Z",
+        "lastModified": "2025-02-13T17:17:14.547Z",
+        "cweIds": [
+          "CWE-416"
+        ],
+        "overallScore": 7.8,
+        "baseScore": 7.8,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 1.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2023-4015"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2023-4015/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2023-2267"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2023-52530",
+      "severity": "HIGH",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix potential key use-after-free\n\nWhen ieee80211_key_link() is called by ieee80211_gtk_rekey_add()\nbut returns 0 due to KRACK protection (identical key reinstall),\nieee80211_gtk_rekey_add() will still return a pointer into the\nkey, in a potential use-after-free. This normally doesn't happen\nsince it's only called by iwlwifi in case of WoWLAN rekey offload\nwhich has its own KRACK protection, but still better to fix, do\nthat by returning an error code and converting that to success on\nthe cfg80211 boundary only, leaving the error for bad callers of\nieee80211_gtk_rekey_add().",
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2023-52530",
+        "source": "NVD",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix potential key use-after-free\n\nWhen ieee80211_key_link() is called by ieee80211_gtk_rekey_add()\nbut returns 0 due to KRACK protection (identical key reinstall),\nieee80211_gtk_rekey_add() will still return a pointer into the\nkey, in a potential use-after-free. This normally doesn't happen\nsince it's only called by iwlwifi in case of WoWLAN rekey offload\nwhich has its own KRACK protection, but still better to fix, do\nthat by returning an error code and converting that to success on\nthe cfg80211 boundary only, leaving the error for bad callers of\nieee80211_gtk_rekey_add().",
+        "publishedDate": "2024-03-02T22:15:48.567Z",
+        "lastModified": "2025-11-03T21:16:03.217Z",
+        "cweIds": [
+          "CWE-416"
+        ],
+        "overallScore": 7.8,
+        "baseScore": 7.8,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 1.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2023-52530"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2023-52530/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2023-3752"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2023-52572",
+      "severity": "HIGH",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncifs: Fix UAF in cifs_demultiplex_thread()\n\nThere is a UAF when xfstests on cifs:\n\n  BUG: KASAN: use-after-free in smb2_is_network_name_deleted+0x27/0x160\n  Read of size 4 at addr ffff88810103fc08 by task cifsd/923\n\n  CPU: 1 PID: 923 Comm: cifsd Not tainted 6.1.0-rc4+ #45\n  ...\n  Call Trace:\n   \n   dump_stack_lvl+0x34/0x44\n   print_report+0x171/0x472\n   kasan_report+0xad/0x130\n   kasan_check_range+0x145/0x1a0\n   smb2_is_network_name_deleted+0x27/0x160\n   cifs_demultiplex_thread.cold+0x172/0x5a4\n   kthread+0x165/0x1a0\n   ret_from_fork+0x1f/0x30\n   \n\n  Allocated by task 923:\n   kasan_save_stack+0x1e/0x40\n   kasan_set_track+0x21/0x30\n   __kasan_slab_alloc+0x54/0x60\n   kmem_cache_alloc+0x147/0x320\n   mempool_alloc+0xe1/0x260\n   cifs_small_buf_get+0x24/0x60\n   allocate_buffers+0xa1/0x1c0\n   cifs_demultiplex_thread+0x199/0x10d0\n   kthread+0x165/0x1a0\n   ret_from_fork+0x1f/0x30\n\n  Freed by task 921:\n   kasan_save_stack+0x1e/0x40\n   kasan_set_track+0x21/0x30\n   kasan_save_free_info+0x2a/0x40\n   ____kasan_slab_free+0x143/0x1b0\n   kmem_cache_free+0xe3/0x4d0\n   cifs_small_buf_release+0x29/0x90\n   SMB2_negotiate+0x8b7/0x1c60\n   smb2_negotiate+0x51/0x70\n   cifs_negotiate_protocol+0xf0/0x160\n   cifs_get_smb_ses+0x5fa/0x13c0\n   mount_get_conns+0x7a/0x750\n   cifs_mount+0x103/0xd00\n   cifs_smb3_do_mount+0x1dd/0xcb0\n   smb3_get_tree+0x1d5/0x300\n   vfs_get_tree+0x41/0xf0\n   path_mount+0x9b3/0xdd0\n   __x64_sys_mount+0x190/0x1d0\n   do_syscall_64+0x35/0x80\n   entry_SYSCALL_64_after_hwframe+0x46/0xb0\n\nThe UAF is because:\n\n mount(pid: 921)               | cifsd(pid: 923)\n-------------------------------|-------------------------------\n                               | cifs_demultiplex_thread\nSMB2_negotiate                 |\n cifs_send_recv                |\n  compound_send_recv           |\n   smb_send_rqst               |\n    wait_for_response          |\n     wait_event_state      [1] |\n                               |  standard_receive3\n                               |   cifs_handle_standard\n                               |    handle_mid\n                               |     mid->resp_buf = buf;  [2]\n                               |     dequeue_mid           [3]\n     KILL the process      [4] |\n    resp_iov[i].iov_base = buf |\n free_rsp_buf              [5] |\n                               |   is_network_name_deleted [6]\n                               |   callback\n\n1. After send request to server, wait the response until\n    mid->mid_state != SUBMITTED;\n2. Receive response from server, and set it to mid;\n3. Set the mid state to RECEIVED;\n4. Kill the process, the mid state already RECEIVED, get 0;\n5. Handle and release the negotiate response;\n6. UAF.\n\nIt can be easily reproduce with add some delay in [3] - [6].\n\nOnly sync call has the problem since async call's callback is\nexecuted in cifsd process.\n\nAdd an extra state to mark the mid state to READY before wakeup the\nwaitter, then it can get the resp safely.",
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2023-52572",
+        "source": "NVD",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncifs: Fix UAF in cifs_demultiplex_thread()\n\nThere is a UAF when xfstests on cifs:\n\n  BUG: KASAN: use-after-free in smb2_is_network_name_deleted+0x27/0x160\n  Read of size 4 at addr ffff88810103fc08 by task cifsd/923\n\n  CPU: 1 PID: 923 Comm: cifsd Not tainted 6.1.0-rc4+ #45\n  ...\n  Call Trace:\n   \n   dump_stack_lvl+0x34/0x44\n   print_report+0x171/0x472\n   kasan_report+0xad/0x130\n   kasan_check_range+0x145/0x1a0\n   smb2_is_network_name_deleted+0x27/0x160\n   cifs_demultiplex_thread.cold+0x172/0x5a4\n   kthread+0x165/0x1a0\n   ret_from_fork+0x1f/0x30\n   \n\n  Allocated by task 923:\n   kasan_save_stack+0x1e/0x40\n   kasan_set_track+0x21/0x30\n   __kasan_slab_alloc+0x54/0x60\n   kmem_cache_alloc+0x147/0x320\n   mempool_alloc+0xe1/0x260\n   cifs_small_buf_get+0x24/0x60\n   allocate_buffers+0xa1/0x1c0\n   cifs_demultiplex_thread+0x199/0x10d0\n   kthread+0x165/0x1a0\n   ret_from_fork+0x1f/0x30\n\n  Freed by task 921:\n   kasan_save_stack+0x1e/0x40\n   kasan_set_track+0x21/0x30\n   kasan_save_free_info+0x2a/0x40\n   ____kasan_slab_free+0x143/0x1b0\n   kmem_cache_free+0xe3/0x4d0\n   cifs_small_buf_release+0x29/0x90\n   SMB2_negotiate+0x8b7/0x1c60\n   smb2_negotiate+0x51/0x70\n   cifs_negotiate_protocol+0xf0/0x160\n   cifs_get_smb_ses+0x5fa/0x13c0\n   mount_get_conns+0x7a/0x750\n   cifs_mount+0x103/0xd00\n   cifs_smb3_do_mount+0x1dd/0xcb0\n   smb3_get_tree+0x1d5/0x300\n   vfs_get_tree+0x41/0xf0\n   path_mount+0x9b3/0xdd0\n   __x64_sys_mount+0x190/0x1d0\n   do_syscall_64+0x35/0x80\n   entry_SYSCALL_64_after_hwframe+0x46/0xb0\n\nThe UAF is because:\n\n mount(pid: 921)               | cifsd(pid: 923)\n-------------------------------|-------------------------------\n                               | cifs_demultiplex_thread\nSMB2_negotiate                 |\n cifs_send_recv                |\n  compound_send_recv           |\n   smb_send_rqst               |\n    wait_for_response          |\n     wait_event_state      [1] |\n                               |  standard_receive3\n                               |   cifs_handle_standard\n                               |    handle_mid\n                               |     mid->resp_buf = buf;  [2]\n                               |     dequeue_mid           [3]\n     KILL the process      [4] |\n    resp_iov[i].iov_base = buf |\n free_rsp_buf              [5] |\n                               |   is_network_name_deleted [6]\n                               |   callback\n\n1. After send request to server, wait the response until\n    mid->mid_state != SUBMITTED;\n2. Receive response from server, and set it to mid;\n3. Set the mid state to RECEIVED;\n4. Kill the process, the mid state already RECEIVED, get 0;\n5. Handle and release the negotiate response;\n6. UAF.\n\nIt can be easily reproduce with add some delay in [3] - [6].\n\nOnly sync call has the problem since async call's callback is\nexecuted in cifsd process.\n\nAdd an extra state to mark the mid state to READY before wakeup the\nwaitter, then it can get the resp safely.",
+        "publishedDate": "2024-03-02T22:15:49.300Z",
+        "lastModified": "2025-11-25T17:23:30.377Z",
+        "cweIds": [
+          "CWE-416"
+        ],
+        "overallScore": 7.8,
+        "baseScore": 7.8,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 1.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2023-52572"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2023-52572/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2023-3742"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2023-52926",
+      "severity": "HIGH",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nIORING_OP_READ did not correctly consume the provided buffer list when\nread i/o returned < 0 (except for -EAGAIN and -EIOCBQUEUED return).\nThis can lead to a potential use-after-free when the completion via\nio_rw_done runs at separate context.",
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2023-52926",
+        "source": "NVD",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nIORING_OP_READ did not correctly consume the provided buffer list when\nread i/o returned < 0 (except for -EAGAIN and -EIOCBQUEUED return).\nThis can lead to a potential use-after-free when the completion via\nio_rw_done runs at separate context.",
+        "publishedDate": "2025-02-24T09:15:09.373Z",
+        "lastModified": "2025-11-03T21:16:03.500Z",
+        "cweIds": [
+          "CWE-416"
+        ],
+        "overallScore": 7.8,
+        "baseScore": 7.8,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 1.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2023-52926"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2023-52926/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2023-4253"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2024-26936",
+      "severity": "HIGH",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: validate request buffer size in smb2_allocate_rsp_buf()\n\nThe response buffer should be allocated in smb2_allocate_rsp_buf\nbefore validating request. But the fields in payload as well as smb2 header\nis used in smb2_allocate_rsp_buf(). This patch add simple buffer size\nvalidation to avoid potencial out-of-bounds in request buffer.",
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2024-26936",
+        "source": "NVD",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: validate request buffer size in smb2_allocate_rsp_buf()\n\nThe response buffer should be allocated in smb2_allocate_rsp_buf\nbefore validating request. But the fields in payload as well as smb2 header\nis used in smb2_allocate_rsp_buf(). This patch add simple buffer size\nvalidation to avoid potencial out-of-bounds in request buffer.",
+        "publishedDate": "2024-05-01T06:15:08.833Z",
+        "lastModified": "2025-09-18T14:19:00.480Z",
+        "cweIds": [
+          "CWE-120"
+        ],
+        "overallScore": 7.8,
+        "baseScore": 7.8,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 1.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2024-26936"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2024-26936/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2024-2268"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerabilityId": "CVE-2024-26988",
+      "severity": "HIGH",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninit/main.c: Fix potential static_command_line memory overflow\n\nWe allocate memory of size 'xlen + strlen(boot_command_line) + 1' for\nstatic_command_line, but the strings copied into static_command_line are\nextra_command_line and command_line, rather than extra_command_line and\nboot_command_line.\n\nWhen strlen(command_line) > strlen(boot_command_line), static_command_line\nwill overflow.\n\nThis patch just recovers strlen(command_line) which was miss-consolidated\nwith strlen(boot_command_line) in the commit f5c7310ac73e (\"init/main: add\nchecks for the return value of memblock_alloc*()\")",
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2024-26988",
+        "source": "NVD",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninit/main.c: Fix potential static_command_line memory overflow\n\nWe allocate memory of size 'xlen + strlen(boot_command_line) + 1' for\nstatic_command_line, but the strings copied into static_command_line are\nextra_command_line and command_line, rather than extra_command_line and\nboot_command_line.\n\nWhen strlen(command_line) > strlen(boot_command_line), static_command_line\nwill overflow.\n\nThis patch just recovers strlen(command_line) which was miss-consolidated\nwith strlen(boot_command_line) in the commit f5c7310ac73e (\"init/main: add\nchecks for the return value of memblock_alloc*()\")",
+        "publishedDate": "2024-05-01T06:15:16.420Z",
+        "lastModified": "2025-12-23T00:50:13.600Z",
+        "cweIds": [
+          "CWE-787"
+        ],
+        "overallScore": 7.8,
+        "baseScore": 7.8,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 1.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2024-26988"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2024-26988/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2024-2236"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "nvdResults": [
+    {
+      "cveId": "CVE-2021-3773",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-3773",
+      "nvdFound": true,
+      "description": "A flaw in netfilter could allow a network-connected attacker to infer openvpn connection endpoint information for further use in traditional network attacks.",
+      "published": "2022-02-16T19:15:08.763",
+      "lastModified": "2025-03-28T15:15:41.413",
+      "cvssV3Score": 9.8,
+      "cvssV2Score": 7.5,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+        "cpe:2.3:o:redhat:enterprise_linux:6.0:*:*:*:*:*:*:*",
+        "cpe:2.3:o:redhat:enterprise_linux:7.0:*:*:*:*:*:*:*",
+        "cpe:2.3:o:redhat:enterprise_linux:8.0:*:*:*:*:*:*:*",
+        "cpe:2.3:a:oracle:communications_cloud_native_core_binding_support_function:22.1.3:*:*:*:*:*:*:*",
+        "cpe:2.3:a:oracle:communications_cloud_native_core_network_exposure_function:22.1.1:*:*:*:*:*:*:*",
+        "cpe:2.3:a:oracle:communications_cloud_native_core_policy:22.2.0:*:*:*:*:*:*:*"
+      ],
+      "cpeCount": 9,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 5,
+      "nonLinuxCpes": [
+        "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+        "cpe:2.3:a:oracle:communications_cloud_native_core_binding_support_function:22.1.3:*:*:*:*:*:*:*",
+        "cpe:2.3:a:oracle:communications_cloud_native_core_network_exposure_function:22.1.1:*:*:*:*:*:*:*",
+        "cpe:2.3:a:oracle:communications_cloud_native_core_policy:22.2.0:*:*:*:*:*:*:*"
+      ],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:22:57.415Z"
+    },
+    {
+      "cveId": "CVE-2022-1055",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-1055",
+      "nvdFound": true,
+      "description": "A use-after-free exists in the Linux Kernel in tc_new_tfilter that could allow a local attacker to gain privilege escalation. The exploit requires unprivileged user namespaces. We recommend upgrading ",
+      "published": "2022-03-29T15:15:08.207",
+      "lastModified": "2024-11-21T06:39:56.643",
+      "cvssV3Score": 7.8,
+      "cvssV2Score": 4.6,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:5.17:-:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:5.17:rc1:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:5.17:rc2:*:*:*:*:*:*",
+        "cpe:2.3:o:redhat:enterprise_linux:8.0:*:*:*:*:*:*:*",
+        "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+        "cpe:2.3:o:canonical:ubuntu_linux:16.04:*:*:*:esm:*:*:*",
+        "cpe:2.3:o:canonical:ubuntu_linux:18.04:*:*:*:lts:*:*:*",
+        "cpe:2.3:o:canonical:ubuntu_linux:20.04:*:*:*:lts:*:*:*",
+        "cpe:2.3:o:canonical:ubuntu_linux:21.10:*:*:*:*:*:*:*",
+        "cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*",
+        "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h300e_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h300e:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h500e_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h500e:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h700e_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h700e:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*"
+      ],
+      "cpeCount": 27,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 10,
+      "nonLinuxCpes": [
+        "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h300e_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h300e:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h500e_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h500e:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h700e_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h700e:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*"
+      ],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:22:58.699Z"
+    },
+    {
+      "cveId": "CVE-2021-46973",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-46973",
+      "nvdFound": true,
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowin",
+      "published": "2024-02-27T19:04:07.457",
+      "lastModified": "2025-03-14T18:44:20.230",
+      "cvssV3Score": 8.4,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"
+      ],
+      "cpeCount": 3,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 3,
+      "nonLinuxCpes": [],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:22:59.968Z"
+    },
+    {
+      "cveId": "CVE-2022-36123",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-36123",
+      "nvdFound": true,
+      "description": "The Linux kernel before 5.18.13 lacks a certain clear operation for the block starting symbol (.bss). This allows Xen PV guest OS users to cause a denial of service or gain privileges.",
+      "published": "2022-07-29T14:15:08.303",
+      "lastModified": "2024-11-21T07:12:26.720",
+      "cvssV3Score": 7.8,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*"
+      ],
+      "cpeCount": 11,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 1,
+      "nonLinuxCpes": [
+        "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+        "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+        "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*"
+      ],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:23:01.283Z"
+    },
+    {
+      "cveId": "CVE-2023-4015",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-4015",
+      "nvdFound": true,
+      "description": "A use-after-free vulnerability in the Linux kernel's netfilter: nf_tables component can be exploited to achieve local privilege escalation.\n\nOn an error when building a nftables rule, deactivating imm",
+      "published": "2023-09-06T14:15:11.093",
+      "lastModified": "2025-02-13T17:17:14.547",
+      "cvssV3Score": 7.8,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*"
+      ],
+      "cpeCount": 5,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 5,
+      "nonLinuxCpes": [],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:23:02.552Z"
+    },
+    {
+      "cveId": "CVE-2023-52530",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-52530",
+      "nvdFound": true,
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix potential key use-after-free\n\nWhen ieee80211_key_link() is called by ieee80211_gtk_rekey_add()\nbut returns 0 du",
+      "published": "2024-03-02T22:15:48.567",
+      "lastModified": "2025-11-03T21:16:03.217",
+      "cvssV3Score": 7.8,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.6:rc1:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.6:rc2:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.6:rc3:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.6:rc4:*:*:*:*:*:*"
+      ],
+      "cpeCount": 9,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 9,
+      "nonLinuxCpes": [],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:23:03.831Z"
+    },
+    {
+      "cveId": "CVE-2023-52572",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-52572",
+      "nvdFound": true,
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncifs: Fix UAF in cifs_demultiplex_thread()\n\nThere is a UAF when xfstests on cifs:\n\n  BUG: KASAN: use-after-free in smb2_is_network_",
+      "published": "2024-03-02T22:15:49.300",
+      "lastModified": "2025-11-25T17:23:30.377",
+      "cvssV3Score": 7.8,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.6:rc1:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.6:rc2:*:*:*:*:*:*"
+      ],
+      "cpeCount": 8,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 8,
+      "nonLinuxCpes": [],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:23:05.865Z"
+    },
+    {
+      "cveId": "CVE-2023-52926",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-52926",
+      "nvdFound": true,
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nIORING_OP_READ did not correctly consume the provided buffer list when\nread i/o returned < 0 (except for -EAGAIN and -EIOCBQUEUED r",
+      "published": "2025-02-24T09:15:09.373",
+      "lastModified": "2025-11-03T21:16:03.500",
+      "cvssV3Score": 7.8,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"
+      ],
+      "cpeCount": 2,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 2,
+      "nonLinuxCpes": [],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:23:07.146Z"
+    },
+    {
+      "cveId": "CVE-2024-26936",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-26936",
+      "nvdFound": true,
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: validate request buffer size in smb2_allocate_rsp_buf()\n\nThe response buffer should be allocated in smb2_allocate_rsp_buf\nbe",
+      "published": "2024-05-01T06:15:08.833",
+      "lastModified": "2025-09-18T14:19:00.480",
+      "cvssV3Score": 7.8,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc1:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc2:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc3:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc4:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc5:*:*:*:*:*:*"
+      ],
+      "cpeCount": 9,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 9,
+      "nonLinuxCpes": [],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:23:08.446Z"
+    },
+    {
+      "cveId": "CVE-2024-26988",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-26988",
+      "nvdFound": true,
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninit/main.c: Fix potential static_command_line memory overflow\n\nWe allocate memory of size 'xlen + strlen(boot_command_line) + 1' f",
+      "published": "2024-05-01T06:15:16.420",
+      "lastModified": "2025-12-23T00:50:13.600",
+      "cvssV3Score": 7.8,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc1:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc2:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc3:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:6.9:rc4:*:*:*:*:*:*",
+        "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
+        "cpe:2.3:o:fedoraproject:fedora:38:*:*:*:*:*:*:*",
+        "cpe:2.3:o:fedoraproject:fedora:39:*:*:*:*:*:*:*",
+        "cpe:2.3:o:fedoraproject:fedora:40:*:*:*:*:*:*:*"
+      ],
+      "cpeCount": 13,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 10,
+      "nonLinuxCpes": [
+        "cpe:2.3:o:fedoraproject:fedora:38:*:*:*:*:*:*:*",
+        "cpe:2.3:o:fedoraproject:fedora:39:*:*:*:*:*:*:*",
+        "cpe:2.3:o:fedoraproject:fedora:40:*:*:*:*:*:*:*"
+      ],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:23:09.723Z"
+    }
+  ],
+  "analysisResults": [
+    {
+      "cveId": "CVE-2021-3773",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2021-3773",
+        "severity": "CRITICAL",
+        "description": "A flaw in netfilter could allow a network-connected attacker to infer openvpn connection endpoint information for further use in traditional network attacks.",
+        "remediationStatus": [
+          "AFFECTED"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2021-3773",
+          "source": "NVD",
+          "description": "A flaw in netfilter could allow a network-connected attacker to infer openvpn connection endpoint information for further use in traditional network attacks.",
+          "publishedDate": "2022-02-16T19:15:08.763Z",
+          "lastModified": "2025-03-28T15:15:41.413Z",
+          "cweIds": [
+            "CWE-200"
+          ],
+          "overallScore": 9.8,
+          "baseScore": 9.8,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 3.9,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "CRITICAL",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "AFFECTED"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2021-3773"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2021-3773/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2021-2792"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2021-3773",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-3773",
+        "nvdFound": true,
+        "description": "A flaw in netfilter could allow a network-connected attacker to infer openvpn connection endpoint information for further use in traditional network attacks.",
+        "published": "2022-02-16T19:15:08.763",
+        "lastModified": "2025-03-28T15:15:41.413",
+        "cvssV3Score": 9.8,
+        "cvssV2Score": 7.5,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+          "cpe:2.3:o:redhat:enterprise_linux:6.0:*:*:*:*:*:*:*",
+          "cpe:2.3:o:redhat:enterprise_linux:7.0:*:*:*:*:*:*:*",
+          "cpe:2.3:o:redhat:enterprise_linux:8.0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:oracle:communications_cloud_native_core_binding_support_function:22.1.3:*:*:*:*:*:*:*",
+          "cpe:2.3:a:oracle:communications_cloud_native_core_network_exposure_function:22.1.1:*:*:*:*:*:*:*",
+          "cpe:2.3:a:oracle:communications_cloud_native_core_policy:22.2.0:*:*:*:*:*:*:*"
+        ],
+        "cpeCount": 9,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 5,
+        "nonLinuxCpes": [
+          "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+          "cpe:2.3:a:oracle:communications_cloud_native_core_binding_support_function:22.1.3:*:*:*:*:*:*:*",
+          "cpe:2.3:a:oracle:communications_cloud_native_core_network_exposure_function:22.1.1:*:*:*:*:*:*:*",
+          "cpe:2.3:a:oracle:communications_cloud_native_core_policy:22.2.0:*:*:*:*:*:*:*"
+        ],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:22:57.415Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2022-1055",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2022-1055",
+        "severity": "HIGH",
+        "description": "A use-after-free exists in the Linux Kernel in tc_new_tfilter that could allow a local attacker to gain privilege escalation. The exploit requires unprivileged user namespaces. We recommend upgrading past commit 04c2a47ffb13c29778e2a14e414ad4cb5a5db4b5",
+        "remediationStatus": [
+          "NEW"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2022-1055",
+          "source": "NVD",
+          "description": "A use-after-free exists in the Linux Kernel in tc_new_tfilter that could allow a local attacker to gain privilege escalation. The exploit requires unprivileged user namespaces. We recommend upgrading past commit 04c2a47ffb13c29778e2a14e414ad4cb5a5db4b5",
+          "publishedDate": "2022-03-29T15:15:08.207Z",
+          "lastModified": "2024-11-21T06:39:56.643Z",
+          "cweIds": [
+            "CWE-416"
+          ],
+          "overallScore": 8.5,
+          "baseScore": 8.5,
+          "vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS4",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "NEW"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2022-1055"
+              },
+              {
+                "rel": "related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2022-0835"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2022-1055/related/BDSA-2022-0835/components?"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2022-1055",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-1055",
+        "nvdFound": true,
+        "description": "A use-after-free exists in the Linux Kernel in tc_new_tfilter that could allow a local attacker to gain privilege escalation. The exploit requires unprivileged user namespaces. We recommend upgrading ",
+        "published": "2022-03-29T15:15:08.207",
+        "lastModified": "2024-11-21T06:39:56.643",
+        "cvssV3Score": 7.8,
+        "cvssV2Score": 4.6,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:5.17:-:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:5.17:rc1:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:5.17:rc2:*:*:*:*:*:*",
+          "cpe:2.3:o:redhat:enterprise_linux:8.0:*:*:*:*:*:*:*",
+          "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+          "cpe:2.3:o:canonical:ubuntu_linux:16.04:*:*:*:esm:*:*:*",
+          "cpe:2.3:o:canonical:ubuntu_linux:18.04:*:*:*:lts:*:*:*",
+          "cpe:2.3:o:canonical:ubuntu_linux:20.04:*:*:*:lts:*:*:*",
+          "cpe:2.3:o:canonical:ubuntu_linux:21.10:*:*:*:*:*:*:*",
+          "cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*",
+          "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h300e_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h300e:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h500e_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h500e:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h700e_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h700e:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*"
+        ],
+        "cpeCount": 27,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 10,
+        "nonLinuxCpes": [
+          "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h300e_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h300e:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h500e_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h500e:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h700e_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h700e:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*"
+        ],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:22:58.699Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2021-46973",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2021-46973",
+        "severity": "HIGH",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowing the queueing of the skb for transmission, leading to the\ncallback decrementing the refcount of the associated sk and freeing the\nskb.\n\nAs such the dereference of skb and the increment of the sk refcount must\nhappen before the skb is queued, to avoid the skb to be used after free\nand potentially the sk to drop its last refcount..",
+        "remediationStatus": [
+          "NEW"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2021-46973",
+          "source": "NVD",
+          "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowing the queueing of the skb for transmission, leading to the\ncallback decrementing the refcount of the associated sk and freeing the\nskb.\n\nAs such the dereference of skb and the increment of the sk refcount must\nhappen before the skb is queued, to avoid the skb to be used after free\nand potentially the sk to drop its last refcount..",
+          "publishedDate": "2024-02-27T19:04:07.457Z",
+          "lastModified": "2025-03-14T18:44:20.230Z",
+          "cweIds": [
+            "CWE-416"
+          ],
+          "overallScore": 8.4,
+          "baseScore": 8.4,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 2.5,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "NEW"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2021-46973"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2021-46973/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2021-5158"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2021-46973",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-46973",
+        "nvdFound": true,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowin",
+        "published": "2024-02-27T19:04:07.457",
+        "lastModified": "2025-03-14T18:44:20.230",
+        "cvssV3Score": 8.4,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"
+        ],
+        "cpeCount": 3,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 3,
+        "nonLinuxCpes": [],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:22:59.968Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2022-36123",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2022-36123",
+        "severity": "HIGH",
+        "description": "The Linux kernel before 5.18.13 lacks a certain clear operation for the block starting symbol (.bss). This allows Xen PV guest OS users to cause a denial of service or gain privileges.",
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2022-36123",
+          "source": "NVD",
+          "description": "The Linux kernel before 5.18.13 lacks a certain clear operation for the block starting symbol (.bss). This allows Xen PV guest OS users to cause a denial of service or gain privileges.",
+          "publishedDate": "2022-07-29T14:15:08.303Z",
+          "lastModified": "2024-11-21T07:12:26.720Z",
+          "cweIds": [],
+          "overallScore": 7.8,
+          "baseScore": 7.8,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 1.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "IGNORED"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2022-36123"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2022-36123/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2022-2120"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2022-36123",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-36123",
+        "nvdFound": true,
+        "description": "The Linux kernel before 5.18.13 lacks a certain clear operation for the block starting symbol (.bss). This allows Xen PV guest OS users to cause a denial of service or gain privileges.",
+        "published": "2022-07-29T14:15:08.303",
+        "lastModified": "2024-11-21T07:12:26.720",
+        "cvssV3Score": 7.8,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*"
+        ],
+        "cpeCount": 11,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 1,
+        "nonLinuxCpes": [
+          "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+          "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+          "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*"
+        ],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:23:01.283Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2023-4015",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2023-4015",
+        "severity": "HIGH",
+        "description": "A use-after-free vulnerability in the Linux kernel's netfilter: nf_tables component can be exploited to achieve local privilege escalation.\n\nOn an error when building a nftables rule, deactivating immediate expressions in nft_immediate_deactivate() can lead unbinding the chain and objects be deactivated but later used.\n\nWe recommend upgrading past commit 0a771f7b266b02d262900c75f1e175c7fe76fec2.",
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2023-4015",
+          "source": "NVD",
+          "description": "A use-after-free vulnerability in the Linux kernel's netfilter: nf_tables component can be exploited to achieve local privilege escalation.\n\nOn an error when building a nftables rule, deactivating immediate expressions in nft_immediate_deactivate() can lead unbinding the chain and objects be deactivated but later used.\n\nWe recommend upgrading past commit 0a771f7b266b02d262900c75f1e175c7fe76fec2.",
+          "publishedDate": "2023-09-06T14:15:11.093Z",
+          "lastModified": "2025-02-13T17:17:14.547Z",
+          "cweIds": [
+            "CWE-416"
+          ],
+          "overallScore": 7.8,
+          "baseScore": 7.8,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 1.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "IGNORED"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2023-4015"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2023-4015/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2023-2267"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2023-4015",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-4015",
+        "nvdFound": true,
+        "description": "A use-after-free vulnerability in the Linux kernel's netfilter: nf_tables component can be exploited to achieve local privilege escalation.\n\nOn an error when building a nftables rule, deactivating imm",
+        "published": "2023-09-06T14:15:11.093",
+        "lastModified": "2025-02-13T17:17:14.547",
+        "cvssV3Score": 7.8,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*"
+        ],
+        "cpeCount": 5,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 5,
+        "nonLinuxCpes": [],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:23:02.552Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2023-52530",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2023-52530",
+        "severity": "HIGH",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix potential key use-after-free\n\nWhen ieee80211_key_link() is called by ieee80211_gtk_rekey_add()\nbut returns 0 due to KRACK protection (identical key reinstall),\nieee80211_gtk_rekey_add() will still return a pointer into the\nkey, in a potential use-after-free. This normally doesn't happen\nsince it's only called by iwlwifi in case of WoWLAN rekey offload\nwhich has its own KRACK protection, but still better to fix, do\nthat by returning an error code and converting that to success on\nthe cfg80211 boundary only, leaving the error for bad callers of\nieee80211_gtk_rekey_add().",
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2023-52530",
+          "source": "NVD",
+          "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix potential key use-after-free\n\nWhen ieee80211_key_link() is called by ieee80211_gtk_rekey_add()\nbut returns 0 due to KRACK protection (identical key reinstall),\nieee80211_gtk_rekey_add() will still return a pointer into the\nkey, in a potential use-after-free. This normally doesn't happen\nsince it's only called by iwlwifi in case of WoWLAN rekey offload\nwhich has its own KRACK protection, but still better to fix, do\nthat by returning an error code and converting that to success on\nthe cfg80211 boundary only, leaving the error for bad callers of\nieee80211_gtk_rekey_add().",
+          "publishedDate": "2024-03-02T22:15:48.567Z",
+          "lastModified": "2025-11-03T21:16:03.217Z",
+          "cweIds": [
+            "CWE-416"
+          ],
+          "overallScore": 7.8,
+          "baseScore": 7.8,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 1.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "IGNORED"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2023-52530"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2023-52530/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2023-3752"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2023-52530",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-52530",
+        "nvdFound": true,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix potential key use-after-free\n\nWhen ieee80211_key_link() is called by ieee80211_gtk_rekey_add()\nbut returns 0 du",
+        "published": "2024-03-02T22:15:48.567",
+        "lastModified": "2025-11-03T21:16:03.217",
+        "cvssV3Score": 7.8,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.6:rc1:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.6:rc2:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.6:rc3:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.6:rc4:*:*:*:*:*:*"
+        ],
+        "cpeCount": 9,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 9,
+        "nonLinuxCpes": [],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:23:03.831Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2023-52572",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2023-52572",
+        "severity": "HIGH",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncifs: Fix UAF in cifs_demultiplex_thread()\n\nThere is a UAF when xfstests on cifs:\n\n  BUG: KASAN: use-after-free in smb2_is_network_name_deleted+0x27/0x160\n  Read of size 4 at addr ffff88810103fc08 by task cifsd/923\n\n  CPU: 1 PID: 923 Comm: cifsd Not tainted 6.1.0-rc4+ #45\n  ...\n  Call Trace:\n   \n   dump_stack_lvl+0x34/0x44\n   print_report+0x171/0x472\n   kasan_report+0xad/0x130\n   kasan_check_range+0x145/0x1a0\n   smb2_is_network_name_deleted+0x27/0x160\n   cifs_demultiplex_thread.cold+0x172/0x5a4\n   kthread+0x165/0x1a0\n   ret_from_fork+0x1f/0x30\n   \n\n  Allocated by task 923:\n   kasan_save_stack+0x1e/0x40\n   kasan_set_track+0x21/0x30\n   __kasan_slab_alloc+0x54/0x60\n   kmem_cache_alloc+0x147/0x320\n   mempool_alloc+0xe1/0x260\n   cifs_small_buf_get+0x24/0x60\n   allocate_buffers+0xa1/0x1c0\n   cifs_demultiplex_thread+0x199/0x10d0\n   kthread+0x165/0x1a0\n   ret_from_fork+0x1f/0x30\n\n  Freed by task 921:\n   kasan_save_stack+0x1e/0x40\n   kasan_set_track+0x21/0x30\n   kasan_save_free_info+0x2a/0x40\n   ____kasan_slab_free+0x143/0x1b0\n   kmem_cache_free+0xe3/0x4d0\n   cifs_small_buf_release+0x29/0x90\n   SMB2_negotiate+0x8b7/0x1c60\n   smb2_negotiate+0x51/0x70\n   cifs_negotiate_protocol+0xf0/0x160\n   cifs_get_smb_ses+0x5fa/0x13c0\n   mount_get_conns+0x7a/0x750\n   cifs_mount+0x103/0xd00\n   cifs_smb3_do_mount+0x1dd/0xcb0\n   smb3_get_tree+0x1d5/0x300\n   vfs_get_tree+0x41/0xf0\n   path_mount+0x9b3/0xdd0\n   __x64_sys_mount+0x190/0x1d0\n   do_syscall_64+0x35/0x80\n   entry_SYSCALL_64_after_hwframe+0x46/0xb0\n\nThe UAF is because:\n\n mount(pid: 921)               | cifsd(pid: 923)\n-------------------------------|-------------------------------\n                               | cifs_demultiplex_thread\nSMB2_negotiate                 |\n cifs_send_recv                |\n  compound_send_recv           |\n   smb_send_rqst               |\n    wait_for_response          |\n     wait_event_state      [1] |\n                               |  standard_receive3\n                               |   cifs_handle_standard\n                               |    handle_mid\n                               |     mid->resp_buf = buf;  [2]\n                               |     dequeue_mid           [3]\n     KILL the process      [4] |\n    resp_iov[i].iov_base = buf |\n free_rsp_buf              [5] |\n                               |   is_network_name_deleted [6]\n                               |   callback\n\n1. After send request to server, wait the response until\n    mid->mid_state != SUBMITTED;\n2. Receive response from server, and set it to mid;\n3. Set the mid state to RECEIVED;\n4. Kill the process, the mid state already RECEIVED, get 0;\n5. Handle and release the negotiate response;\n6. UAF.\n\nIt can be easily reproduce with add some delay in [3] - [6].\n\nOnly sync call has the problem since async call's callback is\nexecuted in cifsd process.\n\nAdd an extra state to mark the mid state to READY before wakeup the\nwaitter, then it can get the resp safely.",
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2023-52572",
+          "source": "NVD",
+          "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncifs: Fix UAF in cifs_demultiplex_thread()\n\nThere is a UAF when xfstests on cifs:\n\n  BUG: KASAN: use-after-free in smb2_is_network_name_deleted+0x27/0x160\n  Read of size 4 at addr ffff88810103fc08 by task cifsd/923\n\n  CPU: 1 PID: 923 Comm: cifsd Not tainted 6.1.0-rc4+ #45\n  ...\n  Call Trace:\n   \n   dump_stack_lvl+0x34/0x44\n   print_report+0x171/0x472\n   kasan_report+0xad/0x130\n   kasan_check_range+0x145/0x1a0\n   smb2_is_network_name_deleted+0x27/0x160\n   cifs_demultiplex_thread.cold+0x172/0x5a4\n   kthread+0x165/0x1a0\n   ret_from_fork+0x1f/0x30\n   \n\n  Allocated by task 923:\n   kasan_save_stack+0x1e/0x40\n   kasan_set_track+0x21/0x30\n   __kasan_slab_alloc+0x54/0x60\n   kmem_cache_alloc+0x147/0x320\n   mempool_alloc+0xe1/0x260\n   cifs_small_buf_get+0x24/0x60\n   allocate_buffers+0xa1/0x1c0\n   cifs_demultiplex_thread+0x199/0x10d0\n   kthread+0x165/0x1a0\n   ret_from_fork+0x1f/0x30\n\n  Freed by task 921:\n   kasan_save_stack+0x1e/0x40\n   kasan_set_track+0x21/0x30\n   kasan_save_free_info+0x2a/0x40\n   ____kasan_slab_free+0x143/0x1b0\n   kmem_cache_free+0xe3/0x4d0\n   cifs_small_buf_release+0x29/0x90\n   SMB2_negotiate+0x8b7/0x1c60\n   smb2_negotiate+0x51/0x70\n   cifs_negotiate_protocol+0xf0/0x160\n   cifs_get_smb_ses+0x5fa/0x13c0\n   mount_get_conns+0x7a/0x750\n   cifs_mount+0x103/0xd00\n   cifs_smb3_do_mount+0x1dd/0xcb0\n   smb3_get_tree+0x1d5/0x300\n   vfs_get_tree+0x41/0xf0\n   path_mount+0x9b3/0xdd0\n   __x64_sys_mount+0x190/0x1d0\n   do_syscall_64+0x35/0x80\n   entry_SYSCALL_64_after_hwframe+0x46/0xb0\n\nThe UAF is because:\n\n mount(pid: 921)               | cifsd(pid: 923)\n-------------------------------|-------------------------------\n                               | cifs_demultiplex_thread\nSMB2_negotiate                 |\n cifs_send_recv                |\n  compound_send_recv           |\n   smb_send_rqst               |\n    wait_for_response          |\n     wait_event_state      [1] |\n                               |  standard_receive3\n                               |   cifs_handle_standard\n                               |    handle_mid\n                               |     mid->resp_buf = buf;  [2]\n                               |     dequeue_mid           [3]\n     KILL the process      [4] |\n    resp_iov[i].iov_base = buf |\n free_rsp_buf              [5] |\n                               |   is_network_name_deleted [6]\n                               |   callback\n\n1. After send request to server, wait the response until\n    mid->mid_state != SUBMITTED;\n2. Receive response from server, and set it to mid;\n3. Set the mid state to RECEIVED;\n4. Kill the process, the mid state already RECEIVED, get 0;\n5. Handle and release the negotiate response;\n6. UAF.\n\nIt can be easily reproduce with add some delay in [3] - [6].\n\nOnly sync call has the problem since async call's callback is\nexecuted in cifsd process.\n\nAdd an extra state to mark the mid state to READY before wakeup the\nwaitter, then it can get the resp safely.",
+          "publishedDate": "2024-03-02T22:15:49.300Z",
+          "lastModified": "2025-11-25T17:23:30.377Z",
+          "cweIds": [
+            "CWE-416"
+          ],
+          "overallScore": 7.8,
+          "baseScore": 7.8,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 1.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "IGNORED"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2023-52572"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2023-52572/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2023-3742"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2023-52572",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-52572",
+        "nvdFound": true,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncifs: Fix UAF in cifs_demultiplex_thread()\n\nThere is a UAF when xfstests on cifs:\n\n  BUG: KASAN: use-after-free in smb2_is_network_",
+        "published": "2024-03-02T22:15:49.300",
+        "lastModified": "2025-11-25T17:23:30.377",
+        "cvssV3Score": 7.8,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.6:rc1:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.6:rc2:*:*:*:*:*:*"
+        ],
+        "cpeCount": 8,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 8,
+        "nonLinuxCpes": [],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:23:05.865Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2023-52926",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2023-52926",
+        "severity": "HIGH",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nIORING_OP_READ did not correctly consume the provided buffer list when\nread i/o returned < 0 (except for -EAGAIN and -EIOCBQUEUED return).\nThis can lead to a potential use-after-free when the completion via\nio_rw_done runs at separate context.",
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2023-52926",
+          "source": "NVD",
+          "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nIORING_OP_READ did not correctly consume the provided buffer list when\nread i/o returned < 0 (except for -EAGAIN and -EIOCBQUEUED return).\nThis can lead to a potential use-after-free when the completion via\nio_rw_done runs at separate context.",
+          "publishedDate": "2025-02-24T09:15:09.373Z",
+          "lastModified": "2025-11-03T21:16:03.500Z",
+          "cweIds": [
+            "CWE-416"
+          ],
+          "overallScore": 7.8,
+          "baseScore": 7.8,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 1.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "IGNORED"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2023-52926"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2023-52926/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2023-4253"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2023-52926",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-52926",
+        "nvdFound": true,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nIORING_OP_READ did not correctly consume the provided buffer list when\nread i/o returned < 0 (except for -EAGAIN and -EIOCBQUEUED r",
+        "published": "2025-02-24T09:15:09.373",
+        "lastModified": "2025-11-03T21:16:03.500",
+        "cvssV3Score": 7.8,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"
+        ],
+        "cpeCount": 2,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 2,
+        "nonLinuxCpes": [],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:23:07.146Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2024-26936",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2024-26936",
+        "severity": "HIGH",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: validate request buffer size in smb2_allocate_rsp_buf()\n\nThe response buffer should be allocated in smb2_allocate_rsp_buf\nbefore validating request. But the fields in payload as well as smb2 header\nis used in smb2_allocate_rsp_buf(). This patch add simple buffer size\nvalidation to avoid potencial out-of-bounds in request buffer.",
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2024-26936",
+          "source": "NVD",
+          "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: validate request buffer size in smb2_allocate_rsp_buf()\n\nThe response buffer should be allocated in smb2_allocate_rsp_buf\nbefore validating request. But the fields in payload as well as smb2 header\nis used in smb2_allocate_rsp_buf(). This patch add simple buffer size\nvalidation to avoid potencial out-of-bounds in request buffer.",
+          "publishedDate": "2024-05-01T06:15:08.833Z",
+          "lastModified": "2025-09-18T14:19:00.480Z",
+          "cweIds": [
+            "CWE-120"
+          ],
+          "overallScore": 7.8,
+          "baseScore": 7.8,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 1.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "IGNORED"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2024-26936"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2024-26936/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2024-2268"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2024-26936",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-26936",
+        "nvdFound": true,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: validate request buffer size in smb2_allocate_rsp_buf()\n\nThe response buffer should be allocated in smb2_allocate_rsp_buf\nbe",
+        "published": "2024-05-01T06:15:08.833",
+        "lastModified": "2025-09-18T14:19:00.480",
+        "cvssV3Score": 7.8,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc1:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc2:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc3:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc4:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc5:*:*:*:*:*:*"
+        ],
+        "cpeCount": 9,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 9,
+        "nonLinuxCpes": [],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:23:08.446Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    },
+    {
+      "cveId": "CVE-2024-26988",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2024-26988",
+        "severity": "HIGH",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninit/main.c: Fix potential static_command_line memory overflow\n\nWe allocate memory of size 'xlen + strlen(boot_command_line) + 1' for\nstatic_command_line, but the strings copied into static_command_line are\nextra_command_line and command_line, rather than extra_command_line and\nboot_command_line.\n\nWhen strlen(command_line) > strlen(boot_command_line), static_command_line\nwill overflow.\n\nThis patch just recovers strlen(command_line) which was miss-consolidated\nwith strlen(boot_command_line) in the commit f5c7310ac73e (\"init/main: add\nchecks for the return value of memblock_alloc*()\")",
+        "remediationStatus": [
+          "IGNORED"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2024-26988",
+          "source": "NVD",
+          "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninit/main.c: Fix potential static_command_line memory overflow\n\nWe allocate memory of size 'xlen + strlen(boot_command_line) + 1' for\nstatic_command_line, but the strings copied into static_command_line are\nextra_command_line and command_line, rather than extra_command_line and\nboot_command_line.\n\nWhen strlen(command_line) > strlen(boot_command_line), static_command_line\nwill overflow.\n\nThis patch just recovers strlen(command_line) which was miss-consolidated\nwith strlen(boot_command_line) in the commit f5c7310ac73e (\"init/main: add\nchecks for the return value of memblock_alloc*()\")",
+          "publishedDate": "2024-05-01T06:15:16.420Z",
+          "lastModified": "2025-12-23T00:50:13.600Z",
+          "cweIds": [
+            "CWE-787"
+          ],
+          "overallScore": 7.8,
+          "baseScore": 7.8,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 1.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "IGNORED"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2024-26988"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2024-26988/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2024-2236"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2024-26988",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-26988",
+        "nvdFound": true,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninit/main.c: Fix potential static_command_line memory overflow\n\nWe allocate memory of size 'xlen + strlen(boot_command_line) + 1' f",
+        "published": "2024-05-01T06:15:16.420",
+        "lastModified": "2025-12-23T00:50:13.600",
+        "cvssV3Score": 7.8,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc1:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc2:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc3:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:6.9:rc4:*:*:*:*:*:*",
+          "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
+          "cpe:2.3:o:fedoraproject:fedora:38:*:*:*:*:*:*:*",
+          "cpe:2.3:o:fedoraproject:fedora:39:*:*:*:*:*:*:*",
+          "cpe:2.3:o:fedoraproject:fedora:40:*:*:*:*:*:*:*"
+        ],
+        "cpeCount": 13,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 10,
+        "nonLinuxCpes": [
+          "cpe:2.3:o:fedoraproject:fedora:38:*:*:*:*:*:*:*",
+          "cpe:2.3:o:fedoraproject:fedora:39:*:*:*:*:*:*:*",
+          "cpe:2.3:o:fedoraproject:fedora:40:*:*:*:*:*:*:*"
+        ],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:23:09.723Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    }
+  ],
+  "updateResults": {
+    "total": 0,
+    "successful": 0,
+    "failed": 0,
+    "errors": [],
+    "updates": []
+  },
+  "processedAt": "2026-02-28T15:23:09.724Z",
+  "summary": {
+    "totalVulnerabilities": 10,
+    "nvdProcessed": 10,
+    "nvdFound": 10,
+    "linuxRelevant": 10,
+    "markedIgnore": 0,
+    "bdUpdatesSuccessful": 0,
+    "bdUpdatesFailed": 0
+  }
+}

@@ -131,6 +131,8 @@ program
   .option('--version-pattern <pattern>', 'Component version pattern filter (regex)')
   .option('--remediation-status <statuses>', 'Filter by remediation status (comma-separated: IGNORED,NEW,etc)')
   .option('--cve-only', 'Filter only CVE vulnerabilities (exclude BDSA, etc)')
+  .option('--update-bd-status', 'Actually update BD SCA status for non-Linux CVEs (default: dry-run)')
+  .option('--dry-run', 'Simulate BD status updates without making actual changes (default)')
   .action(async (options) => {
     if (!options.project) {
       console.error(chalk.red('❌ Error: Project name is required'));
@@ -197,6 +199,14 @@ program
         console.log(chalk.blue(`🔍 CVE-only filter: enabled`));
       }
 
+      // BD状态更新选项
+      const updateBDStatus = options.updateBdStatus && !options.dryRun;
+      if (options.updateBdStatus) {
+        console.log(chalk.yellow(`🔄 BD状态更新: 启用 - 将实际更新非Linux CVE状态`));
+      } else {
+        console.log(chalk.blue(`🔄 BD状态更新: 模拟模式 (使用 --update-bd-status 启用实际更新)`));
+      }
+
       const NVDIntegration = require('./nvd/nvdIntegration');
       const integration = new NVDIntegration();
 
@@ -204,7 +214,10 @@ program
         options.project,
         options.version,
         parseInt(options.limit),
-        { filterCriteria }
+        {
+          filterCriteria,
+          updateBDStatus: updateBDStatus
+        }
       );
 
       // Generate CSV report

@@ -1,0 +1,188 @@
+{
+  "projectName": "EleutherAI/pile",
+  "versionName": "pythia-70m",
+  "vulnerabilities": [
+    {
+      "vulnerabilityId": "CVE-2021-46973",
+      "severity": "HIGH",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowing the queueing of the skb for transmission, leading to the\ncallback decrementing the refcount of the associated sk and freeing the\nskb.\n\nAs such the dereference of skb and the increment of the sk refcount must\nhappen before the skb is queued, to avoid the skb to be used after free\nand potentially the sk to drop its last refcount..",
+      "remediationStatus": [
+        "NEW"
+      ],
+      "source": "NVD",
+      "_raw": {
+        "id": "CVE-2021-46973",
+        "source": "NVD",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowing the queueing of the skb for transmission, leading to the\ncallback decrementing the refcount of the associated sk and freeing the\nskb.\n\nAs such the dereference of skb and the increment of the sk refcount must\nhappen before the skb is queued, to avoid the skb to be used after free\nand potentially the sk to drop its last refcount..",
+        "publishedDate": "2024-02-27T19:04:07.457Z",
+        "lastModified": "2025-03-14T18:44:20.230Z",
+        "cweIds": [
+          "CWE-416"
+        ],
+        "overallScore": 8.4,
+        "baseScore": 8.4,
+        "impactSubscore": 5.9,
+        "exploitabilitySubscore": 2.5,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH",
+        "solutionAvailable": false,
+        "workaroundAvailable": false,
+        "exploitAvailable": false,
+        "cvssVersion": "CVSS3",
+        "bdsaTags": [],
+        "remediationStatus": [
+          "NEW"
+        ],
+        "affectedComponentCount": 1,
+        "_meta": {
+          "allow": [
+            "GET",
+            "PUT"
+          ],
+          "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+          "links": [
+            {
+              "rel": "vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2021-46973"
+            },
+            {
+              "rel": "vulnerabilities-components",
+              "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2021-46973/components?"
+            },
+            {
+              "rel": "unmatched-related-vulnerability",
+              "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2021-5158"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "nvdResults": [
+    {
+      "cveId": "CVE-2021-46973",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-46973",
+      "nvdFound": true,
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowin",
+      "published": "2024-02-27T19:04:07.457",
+      "lastModified": "2025-03-14T18:44:20.230",
+      "cvssV3Score": 8.4,
+      "cvssV2Score": null,
+      "cpeList": [
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+        "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"
+      ],
+      "cpeCount": 3,
+      "isLinuxRelevant": true,
+      "linuxRelevanceReason": "Linux Kernel漏洞",
+      "linuxCpeCount": 3,
+      "nonLinuxCpes": [],
+      "shouldIgnore": false,
+      "analysisTime": "2026-02-28T15:46:20.152Z"
+    }
+  ],
+  "analysisResults": [
+    {
+      "cveId": "CVE-2021-46973",
+      "originalVulnerability": {
+        "vulnerabilityId": "CVE-2021-46973",
+        "severity": "HIGH",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowing the queueing of the skb for transmission, leading to the\ncallback decrementing the refcount of the associated sk and freeing the\nskb.\n\nAs such the dereference of skb and the increment of the sk refcount must\nhappen before the skb is queued, to avoid the skb to be used after free\nand potentially the sk to drop its last refcount..",
+        "remediationStatus": [
+          "NEW"
+        ],
+        "source": "NVD",
+        "_raw": {
+          "id": "CVE-2021-46973",
+          "source": "NVD",
+          "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowing the queueing of the skb for transmission, leading to the\ncallback decrementing the refcount of the associated sk and freeing the\nskb.\n\nAs such the dereference of skb and the increment of the sk refcount must\nhappen before the skb is queued, to avoid the skb to be used after free\nand potentially the sk to drop its last refcount..",
+          "publishedDate": "2024-02-27T19:04:07.457Z",
+          "lastModified": "2025-03-14T18:44:20.230Z",
+          "cweIds": [
+            "CWE-416"
+          ],
+          "overallScore": 8.4,
+          "baseScore": 8.4,
+          "impactSubscore": 5.9,
+          "exploitabilitySubscore": 2.5,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "severity": "HIGH",
+          "solutionAvailable": false,
+          "workaroundAvailable": false,
+          "exploitAvailable": false,
+          "cvssVersion": "CVSS3",
+          "bdsaTags": [],
+          "remediationStatus": [
+            "NEW"
+          ],
+          "affectedComponentCount": 1,
+          "_meta": {
+            "allow": [
+              "GET",
+              "PUT"
+            ],
+            "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities",
+            "links": [
+              {
+                "rel": "vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/CVE-2021-46973"
+              },
+              {
+                "rel": "vulnerabilities-components",
+                "href": "https://sca.field-test.blackduck.com/api/projects/7de30ecc-56af-4ebb-a95f-66767bdfb708/versions/735dae1b-3aa9-4fa8-9394-c048618540a7/vulnerabilities/CVE-2021-46973/components?"
+              },
+              {
+                "rel": "unmatched-related-vulnerability",
+                "href": "https://sca.field-test.blackduck.com/api/vulnerabilities/BDSA-2021-5158"
+              }
+            ]
+          }
+        }
+      },
+      "nvdData": {
+        "cveId": "CVE-2021-46973",
+        "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-46973",
+        "nvdFound": true,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: Avoid potential use after free in MHI send\n\nIt is possible that the MHI ul_callback will be invoked immediately\nfollowin",
+        "published": "2024-02-27T19:04:07.457",
+        "lastModified": "2025-03-14T18:44:20.230",
+        "cvssV3Score": 8.4,
+        "cvssV2Score": null,
+        "cpeList": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"
+        ],
+        "cpeCount": 3,
+        "isLinuxRelevant": true,
+        "linuxRelevanceReason": "Linux Kernel漏洞",
+        "linuxCpeCount": 3,
+        "nonLinuxCpes": [],
+        "shouldIgnore": false,
+        "analysisTime": "2026-02-28T15:46:20.152Z"
+      },
+      "isLinuxRelevant": true,
+      "shouldIgnore": false,
+      "reason": "Linux Kernel漏洞",
+      "updateRequired": false
+    }
+  ],
+  "updateResults": {
+    "total": 0,
+    "successful": 0,
+    "failed": 0,
+    "errors": [],
+    "updates": []
+  },
+  "processedAt": "2026-02-28T15:46:20.153Z",
+  "summary": {
+    "totalVulnerabilities": 1,
+    "nvdProcessed": 1,
+    "nvdFound": 1,
+    "linuxRelevant": 1,
+    "markedIgnore": 0,
+    "bdUpdatesSuccessful": 0,
+    "bdUpdatesFailed": 0
+  }
+}

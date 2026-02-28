@@ -27,6 +27,13 @@ class NVDIntegration {
             console.log(`🔍 Filter criteria: ${JSON.stringify(options.filterCriteria)}`);
         }
 
+        const updateBDStatus = options.updateBDStatus || false;
+        if (updateBDStatus) {
+            console.log(`🔄 BD状态更新: 实际更新模式 - 将更新非Linux CVE状态到Ignore`);
+        } else {
+            console.log(`🔄 BD状态更新: 模拟模式 - 不会实际更改BD状态`);
+        }
+
         try {
             // Step 1: Get vulnerabilities from Black Duck
             console.log('\n🔍 Step 1: Fetching vulnerabilities from Black Duck...');
@@ -71,7 +78,7 @@ class NVDIntegration {
 
             // Step 5: Update BD SCA status for non-Linux CVEs
             console.log('\n🔍 Step 4: Updating Black Duck status for non-Linux CVEs...');
-            const updateResults = await this.updateBDStatusForNonLinux(analysisResults);
+            const updateResults = await this.updateBDStatusForNonLinux(analysisResults, updateBDStatus);
 
             // Step 6: Save comprehensive results
             console.log('\n💾 Step 5: Saving results...');
@@ -254,6 +261,11 @@ class NVDIntegration {
                 analysis.reason = nvdData.linuxRelevanceReason;
                 analysis.shouldIgnore = nvdData.shouldIgnore;
                 analysis.updateRequired = nvdData.shouldIgnore; // Update BD if should ignore
+
+                // 确保非Linux漏洞会被更新
+                if (!analysis.isLinuxRelevant && analysis.shouldIgnore) {
+                    console.log(`  ⚠️ 标记 ${cveId} 为需要更新状态: ${analysis.reason}`);
+                }
             } else {
                 analysis.reason = 'NVD数据不可用';
                 analysis.shouldIgnore = false; // Don't ignore if no NVD data
@@ -272,7 +284,7 @@ class NVDIntegration {
         return analysisResults;
     }
 
-    async updateBDStatusForNonLinux(analysisResults) {
+    async updateBDStatusForNonLinux(analysisResults, actualUpdate = false) {
         const updateResults = {
             total: 0,
             successful: 0,
@@ -285,47 +297,94 @@ class NVDIntegration {
         updateResults.total = toUpdate.length;
 
         if (toUpdate.length === 0) {
-            console.log('ℹ️ No vulnerabilities need status updates');
+            console.log('ℹ️ 没有漏洞需要状态更新');
             return updateResults;
         }
 
-        console.log(`🔄 Updating BD status for ${toUpdate.length} non-Linux CVEs...`);
+        if (actualUpdate) {
+            console.log(`🔄 [实际更新模式] 更新 ${toUpdate.length} 个非Linux CVE的BD状态...`);
+        } else {
+            console.log(`🔄 [模拟模式] 模拟更新 ${toUpdate.length} 个非Linux CVE的BD状态...`);
+            console.log(`💡 使用 --update-bd-status 启用实际更新`);
+        }
+
+        console.log(`📋 需要更新的CVE列表:`);
+        toUpdate.forEach(analysis => {
+            console.log(`  • ${analysis.cveId}: ${analysis.reason}`);
+        });
 
         for (let i = 0; i < toUpdate.length; i++) {
             const analysis = toUpdate[i];
 
             try {
-                console.log(`  → Updating ${i + 1}/${toUpdate.length}: ${analysis.cveId}`);
+                console.log(`\n  → 更新进度 ${i + 1}/${toUpdate.length}: ${analysis.cveId}`);
+                console.log(`    📝 更新原因: ${analysis.reason}`);
 
-                // Call BD API to update status to "Ignore"
-                const updateSuccess = await this.updateVulnerabilityStatus(
-                    analysis.originalVulnerability,
-                    'IGNORED',
-                    `Auto-ignored: ${analysis.reason}`
-                );
+                // 获取漏洞的完整信息以确保有正确的 href
+                const vuln = analysis.originalVulnerability;
+                const vulnHref = vuln._raw?._meta?.href;
+
+                if (!vulnHref) {
+                    console.log(`    ⚠️ 无法获取 ${analysis.cveId} 的API链接，跳过更新`);
+                    updateResults.failed++;
+                    updateResults.errors.push({
+                        cveId: analysis.cveId,
+                        error: '无API链接',
+                        timestamp: new Date().toISOString()
+                    });
+                    continue;
+                }
+
+                console.log(`    🔗 API链接: ${vulnHref}`);
+
+                let updateSuccess = false;
+
+                if (actualUpdate) {
+                    // 实际更新BD状态
+                    console.log(`    🔄 [实际更新] 调用BD API更新状态...`);
+                    updateSuccess = await this.updateVulnerabilityStatus(
+                        analysis.originalVulnerability,
+                        'IGNORED',
+                        `[自动标记] 非Linux相关漏洞: ${analysis.reason} - NVD分析于 ${new Date().toLocaleString('zh-CN')}`
+                    );
+                } else {
+                    // 模拟更新
+                    console.log(`    🎭 [模拟模式] 模拟BD API调用 - 不会实际更新`);
+                    updateSuccess = true; // 模拟成功
+                }
 
                 if (updateSuccess) {
                     updateResults.successful++;
                     updateResults.updates.push({
                         cveId: analysis.cveId,
-                        status: 'SUCCESS',
+                        status: actualUpdate ? 'SUCCESS' : 'SIMULATED',
                         reason: analysis.reason,
-                        timestamp: new Date().toISOString()
+                        bdHref: vulnHref,
+                        timestamp: new Date().toISOString(),
+                        actualUpdate: actualUpdate
                     });
-                    console.log(`    ✅ ${analysis.cveId} marked as ignored`);
+
+                    if (actualUpdate) {
+                        console.log(`    ✅ ${analysis.cveId} 已实际标记为忽略状态`);
+                    } else {
+                        console.log(`    🎭 ${analysis.cveId} 模拟标记为忽略状态`);
+                    }
                 } else {
                     updateResults.failed++;
                     updateResults.errors.push({
                         cveId: analysis.cveId,
-                        error: 'Update failed',
-                        timestamp: new Date().toISOString()
+                        error: actualUpdate ? 'BD API更新失败' : '模拟更新',
+                        bdHref: vulnHref,
+                        timestamp: new Date().toISOString(),
+                        actualUpdate: actualUpdate
                     });
-                    console.log(`    ❌ Failed to update ${analysis.cveId}`);
+                    console.log(`    ❌ ${analysis.cveId} 状态更新失败`);
                 }
 
-                // Rate limiting
+                // Rate limiting - 稍微增加延迟确保稳定性
                 if (i < toUpdate.length - 1) {
-                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    console.log(`    ⏳ 等待1.5秒避免API限流...`);
+                    await new Promise(resolve => setTimeout(resolve, 1500));
                 }
 
             } catch (error) {
@@ -335,11 +394,27 @@ class NVDIntegration {
                     error: error.message,
                     timestamp: new Date().toISOString()
                 });
-                console.error(`    ❌ Error updating ${analysis.cveId}:`, error.message);
+                console.error(`    ❌ 更新 ${analysis.cveId} 时出错:`, error.message);
             }
         }
 
-        console.log(`✅ BD status updates complete: ${updateResults.successful} successful, ${updateResults.failed} failed`);
+        console.log(`\n📊 BD状态更新完成:`);
+        if (actualUpdate) {
+            console.log(`  ✅ 实际更新成功: ${updateResults.successful} 个`);
+            console.log(`  ❌ 实际更新失败: ${updateResults.failed} 个`);
+        } else {
+            console.log(`  🎭 模拟更新成功: ${updateResults.successful} 个`);
+            console.log(`  ❌ 模拟更新失败: ${updateResults.failed} 个`);
+            console.log(`  💡 使用 --update-bd-status 参数启用实际BD状态更新`);
+        }
+
+        if (updateResults.errors.length > 0) {
+            console.log(`  ⚠️ 失败详情:`);
+            updateResults.errors.forEach(error => {
+                console.log(`    • ${error.cveId}: ${error.error}`);
+            });
+        }
+
         return updateResults;
     }
 

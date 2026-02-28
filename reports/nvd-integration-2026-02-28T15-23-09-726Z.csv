@@ -1,0 +1,23 @@
+CVE-ID	NVD URL	NVD Found	Description	Linux Relevant	Relevance Reason	CPE Count	Linux CPE Count	Should Ignore	BD Update Status	BD Update Time	CVSS V3 Score	CVSS V2 Score	Analysis Time
+"CVE-2021-3773"	"https://nvd.nist.gov/vuln/detail/CVE-2021-3773"	"是"	"A flaw in netfilter could allow a network-connected attacker to infer openvpn connection endpoint in"	"是"	"Linux Kernel漏洞"	"9"	"5"	"否"	"无需更新"	""	"9.8"	"7.5"	"2026-02-28T15:22:57.415Z"
+"CVE-2022-1055"	"https://nvd.nist.gov/vuln/detail/CVE-2022-1055"	"是"	"A use-after-free exists in the Linux Kernel in tc_new_tfilter that could allow a local attacker to g"	"是"	"Linux Kernel漏洞"	"27"	"10"	"否"	"无需更新"	""	"7.8"	"4.6"	"2026-02-28T15:22:58.699Z"
+"CVE-2021-46973"	"https://nvd.nist.gov/vuln/detail/CVE-2021-46973"	"是"	"In the Linux kernel, the following vulnerability has been resolved:
+
+net: qrtr: Avoid potential use "	"是"	"Linux Kernel漏洞"	"3"	"3"	"否"	"无需更新"	""	"8.4"	""	"2026-02-28T15:22:59.968Z"
+"CVE-2022-36123"	"https://nvd.nist.gov/vuln/detail/CVE-2022-36123"	"是"	"The Linux kernel before 5.18.13 lacks a certain clear operation for the block starting symbol (.bss)"	"是"	"Linux Kernel漏洞"	"11"	"1"	"否"	"无需更新"	""	"7.8"	""	"2026-02-28T15:23:01.283Z"
+"CVE-2023-4015"	"https://nvd.nist.gov/vuln/detail/CVE-2023-4015"	"是"	"A use-after-free vulnerability in the Linux kernel's netfilter: nf_tables component can be exploited"	"是"	"Linux Kernel漏洞"	"5"	"5"	"否"	"无需更新"	""	"7.8"	""	"2026-02-28T15:23:02.552Z"
+"CVE-2023-52530"	"https://nvd.nist.gov/vuln/detail/CVE-2023-52530"	"是"	"In the Linux kernel, the following vulnerability has been resolved:
+
+wifi: mac80211: fix potential k"	"是"	"Linux Kernel漏洞"	"9"	"9"	"否"	"无需更新"	""	"7.8"	""	"2026-02-28T15:23:03.831Z"
+"CVE-2023-52572"	"https://nvd.nist.gov/vuln/detail/CVE-2023-52572"	"是"	"In the Linux kernel, the following vulnerability has been resolved:
+
+cifs: Fix UAF in cifs_demultipl"	"是"	"Linux Kernel漏洞"	"8"	"8"	"否"	"无需更新"	""	"7.8"	""	"2026-02-28T15:23:05.865Z"
+"CVE-2023-52926"	"https://nvd.nist.gov/vuln/detail/CVE-2023-52926"	"是"	"In the Linux kernel, the following vulnerability has been resolved:
+
+IORING_OP_READ did not correctl"	"是"	"Linux Kernel漏洞"	"2"	"2"	"否"	"无需更新"	""	"7.8"	""	"2026-02-28T15:23:07.146Z"
+"CVE-2024-26936"	"https://nvd.nist.gov/vuln/detail/CVE-2024-26936"	"是"	"In the Linux kernel, the following vulnerability has been resolved:
+
+ksmbd: validate request buffer "	"是"	"Linux Kernel漏洞"	"9"	"9"	"否"	"无需更新"	""	"7.8"	""	"2026-02-28T15:23:08.446Z"
+"CVE-2024-26988"	"https://nvd.nist.gov/vuln/detail/CVE-2024-26988"	"是"	"In the Linux kernel, the following vulnerability has been resolved:
+
+init/main.c: Fix potential stat"	"是"	"Linux Kernel漏洞"	"13"	"10"	"否"	"无需更新"	""	"7.8"	""	"2026-02-28T15:23:09.723Z"

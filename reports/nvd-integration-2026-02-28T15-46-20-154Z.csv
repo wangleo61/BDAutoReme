@@ -1,0 +1,4 @@
+CVE-ID	NVD URL	NVD Found	Description	Linux Relevant	Relevance Reason	CPE Count	Linux CPE Count	Should Ignore	BD Update Status	BD Update Time	CVSS V3 Score	CVSS V2 Score	Analysis Time
+"CVE-2021-46973"	"https://nvd.nist.gov/vuln/detail/CVE-2021-46973"	"是"	"In the Linux kernel, the following vulnerability has been resolved:
+
+net: qrtr: Avoid potential use "	"是"	"Linux Kernel漏洞"	"3"	"3"	"否"	"无需更新"	""	"8.4"	""	"2026-02-28T15:46:20.152Z"
