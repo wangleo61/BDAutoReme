@@ -1,9 +1,11 @@
 const fs = require('fs').promises;
 const path = require('path');
+const CSVGenerator = require('./csvGenerator');
 
 class ReportGenerator {
   constructor() {
     this.reportsDir = path.join(process.cwd(), 'reports');
+    this.csvGenerator = new CSVGenerator();
   }
 
   async generate(plan, vulnerabilities) {
@@ -31,11 +33,23 @@ class ReportGenerator {
     const htmlContent = this.generateHtmlReport(report);
     await fs.writeFile(htmlReportFile, htmlContent);
 
+    // Generate CSV reports
+    const csvResult = await this.csvGenerator.generateCSV(vulnerabilities);
+    const csvSummaryResult = await this.csvGenerator.generateSummaryCSV(vulnerabilities);
+
     console.log(`📊 Reports generated:`);
     console.log(`  JSON: ${reportFile}`);
     console.log(`  HTML: ${htmlReportFile}`);
+    console.log(`  CSV: ${csvResult.filename}`);
+    console.log(`  CSV Summary: ${csvSummaryResult.filename}`);
 
-    return { jsonReport: reportFile, htmlReport: htmlReportFile };
+    return {
+      jsonReport: reportFile,
+      htmlReport: htmlReportFile,
+      csvReport: csvResult.filepath,
+      csvSummaryReport: csvSummaryResult.filepath,
+      csvStats: csvResult
+    };
   }
 
   async ensureReportsDir() {

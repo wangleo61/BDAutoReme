@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-02-28T14:26:05.638Z",
+  "summary": {
+    "total": 10,
+    "critical": 2,
+    "high": 8,
+    "medium": 0,
+    "low": 0
+  },
+  "remediations": [
+    {
+      "vulnerability": {
+        "severity": "CRITICAL",
+        "description": "A flaw in netfilter could allow a network-connected attacker to infer openvpn connection endpoint information for further use in traditional network attacks.",
+        "remediationStatus": [
+          "IGNORED"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 1,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "CRITICAL",
+        "description": "The Linux Kernel contains a NULL pointer dereference vulnerability within the handling of chained requests. This could allow an unauthenticated remote attacker, with great effort, to cause a denial-of-service (DoS), corrupt memory, or could potentially be abused to cause further serious confidentiality, integrity, and availability impacts.\n\n**Note:** The reporter has stated that only systems with `ksmbd` enabled are vulnerable.",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 1,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "HIGH",
+        "description": "The Linux kernel is vulnerable to memory corruption via a use-after-free in the NFS substream. A remote attacker could exploit this in order to trigger a remote denial-of-service (DoS) condition or other potential impacts.",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 2,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "HIGH",
+        "description": "The Linux kernel's CEPH file subsystem contains an integer signedness flaw that can lead to a buffer overflow. A remote unauthenticated attacker could leverage this to corrupt kernel memory, leading to remote code execution (RCE).",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 2,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "HIGH",
+        "description": "The Linux Kernel is vulnerable to a local privilege escalation issue due to the presence of a heap-based buffer overflow flaw in the `legacy_parse_param()` function.\n\nAn attacker could use this issue to write out-of-bounds and escalate privileges. \n\n**Note:** The vulnerability reporter has stated [here](https://seclists.org/oss-sec/2022/q1/54) that \"exploitation relies on the `CAP_SYS_ADMIN` capability; however, the permission only needs to be granted in the current namespace. An unprivileged user can use `unshare(CLONE_NEWNS|CLONE_NEWUSER)` to enter a namespace with the `CAP_SYS_ADMIN` permission, and then proceed with exploitation to root the system.\"\n\nThis vulnerability is listed as exploitable by the Cybersecurity & Infrastructure Security Agency in their [Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 2,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "HIGH",
+        "description": "The Linux kernel is vulnerable to several buffer overflow flaws in the NFSD subsystems. A remote attacker could leverage this to corrupt kernel memory, which could have serious critical data confidentiality, integrity and availability impacts.",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 2,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "HIGH",
+        "description": "The Linux kernel is vulnerable to memory corruption due to the improper handling of file attributes. The length of user-supplied data is insufficiently validated prior to copying it to a heap-based buffer. A remote attacker could exploit this flaw to execute code in the context of the kernel.\n\n**Note:** Only systems with `ksmbd` enabled are vulnerable.",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 2,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "HIGH",
+        "description": "The Linux kernel's OverlayFS subsystem contains a user id mapping bug which allows copying files from a lower-level file system to a higher-level file system, even if the user or group ownership of a file being copied does not have a valid mapping in the user namespace of the mounter. This could allow a local user to escalate their privileges to root.\n\nThis vulnerability is listed as exploitable by the Cybersecurity & Infrastructure Security Agency in their [Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 2,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "HIGH",
+        "description": "The Linux Kernel is vulnerable to a memory corruption issue due to the presence of a use-after-free (UAF) flaw in the `NFT_MSG_NEWRULE` error handling code in the `net/netfilter (nf_tables)` component.\n\nA local attacker with `CAP_NET_ADMIN` capabilities could abuse this issue to access a dangling pointer which could allow for the escalation of the attacker's privileges on the system. An unprivileged user namespace could be used to grant this capability.",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 2,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    },
+    {
+      "vulnerability": {
+        "severity": "HIGH",
+        "description": "The Linux kernel is vulnerable to memory corruption due to improper error handling within the netfilter functionality. A local attacker could exploit this vulnerability in order to elevate their privileges.\n\nThis vulnerability is listed as exploitable by the Cybersecurity & Infrastructure Security Agency in their [Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).",
+        "remediationStatus": [
+          "NEW"
+        ]
+      },
+      "strategy": "upgrade",
+      "priority": 2,
+      "estimatedEffort": "high",
+      "recommendations": [
+        {
+          "action": "upgrade",
+          "targetVersion": "latest",
+          "description": "Upgrade undefined to resolve undefined"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalVulnerabilities": 10,
+    "remediationStrategies": {
+      "upgrade": 10
+    },
+    "severityDistribution": {
+      "total": 10,
+      "critical": 2,
+      "high": 8,
+      "medium": 0,
+      "low": 0
+    }
+  }
+}
